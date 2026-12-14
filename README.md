@@ -1,23 +1,23 @@
-# O’Naturelle
+# O'Naturelle
 
-Site e-commerce et outil de gestion pour une enseigne de produits naturels (cosmétiques, savons, thés) : boutique en ligne, panier et commande, et tableau de bord d’administration (produits, catégories, packs, promotions, stock). Un écran de point de vente (POS) est en préparation.
+E-commerce website and management tool for a natural products brand (cosmetics, soaps, teas): online store, cart and checkout, and an admin dashboard (products, categories, bundles, promotions, stock). A point-of-sale (POS) screen is in progress.
 
-L’application gère plusieurs zones de vente, chacune avec ses prix dans sa devise et son propre stock (voir « Règles figées » plus bas).
+The application handles several sales zones, each with its own prices in its own currency and its own stock (see "Fixed rules" below).
 
 ## Stack
 
-| Couche | Technologies |
+| Layer | Technologies |
 |---|---|
 | Frontend | Next.js 15, React 19, TypeScript, Prisma |
 | API | Python, FastAPI, SQLAlchemy 2, Alembic |
-| Données | PostgreSQL, MinIO (stockage des images) |
-| Outils | Docker Compose, pytest, Vitest |
+| Data | PostgreSQL, MinIO (image storage) |
+| Tooling | Docker Compose, pytest, Vitest |
 
-Projet réalisé pour une seule enseigne : pas de SaaS, pas de multi-tenant.
+Built for a single brand: not a SaaS, not multi-tenant.
 
-## Lancer en local
+## Run locally
 
-Prérequis : Docker Desktop, Python 3.12, Node 22. Les commandes ci-dessous sont écrites pour PowerShell, depuis la racine du dépôt.
+Requirements: Docker Desktop, Python 3.12, Node 22. The commands below are written for PowerShell, from the repository root.
 
 ```powershell
 Copy-Item .env.example .env
@@ -45,38 +45,38 @@ npm install
 npm run dev
 ```
 
-- Accueil public : http://localhost:3000
-- Design system (dev uniquement) : http://localhost:3000/design-system
+- Public home page: http://localhost:3000
+- Design system (development only): http://localhost:3000/design-system
 
-Photographie Hero : `apps/web/public/images/hero.jpg`
+Hero photo: `apps/web/public/images/hero.jpg`
 
-`/design-system` est bloquée en production (`notFound`) sauf si `ENABLE_DESIGN_SYSTEM=true`.
+`/design-system` is blocked in production (`notFound`) unless `ENABLE_DESIGN_SYSTEM=true`.
 
-### Stack complète Docker
+### Full Docker stack
 
 ```powershell
 docker compose up --build
 ```
 
-- API : http://localhost:8000/docs
-- Santé : http://localhost:8000/health
-- Web stub : http://localhost:3000
-- MinIO : http://localhost:9001
+- API: http://localhost:8000/docs
+- Health: http://localhost:8000/health
+- Web stub: http://localhost:3000
+- MinIO: http://localhost:9001
 
-Docker Desktop doit être démarré (moteur Linux) avant `docker compose`.
+Docker Desktop must be running (Linux engine) before `docker compose`.
 
-Comptes seed (à changer) :
+Seed accounts (change these):
 
-| Rôle | Email | Mot de passe | Zone |
+| Role | Email | Password | Zone |
 |---|---|---|---|
-| OWNER | owner@onaturelle.local | change-me-owner | toutes |
-| SELLER | vendeuse@onaturelle.local | change-me-seller | Cameroun |
+| OWNER | owner@onaturelle.local | change-me-owner | all |
+| SELLER | vendeuse@onaturelle.local | change-me-seller | Cameroon |
 
-## Règles figées
+## Fixed rules
 
-- Prix par zone, dans la devise de la zone. Aucune conversion automatique.
-- Stock physique par zone. Total = somme des positions.
-- Vendeuse scellée sur `assigned_zone_id`.
-- Commande : zone + devise snapshot + produits / frais de réception séparés.
-- CA agrégé par zone, devise et canal. Jamais un total XAF + EUR.
-- Stock commande : decrement à **CONFIRMED**, restauration si **CANCELLED**.
+- Prices per zone, in the zone's currency. No automatic conversion.
+- Physical stock per zone. Total = sum of positions.
+- A seller is locked to `assigned_zone_id`.
+- Order: zone + currency snapshot + products / receiving fees kept separate.
+- Revenue aggregated by zone, currency and channel. Never an XAF + EUR total.
+- Order stock: decremented at **CONFIRMED**, restored if **CANCELLED**.
